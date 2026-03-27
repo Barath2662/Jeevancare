@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Jeevancare.mca — your AI-powered post-discharge recovery companion on Telegram & WhatsApp. Multilingual support in Tamil, Hindi & English. No app download needed.">
+  <title>Jeevancare.mca — Hospital to Home Recovery</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar" id="navbar">
+    <div class="container">
+      <a href="#" class="nav-logo">
+        <span class="logo-icon">💚</span>
+        Jeevancare.mca
+      </a>
+      <ul class="nav-links" id="navLinks">
+        <li><a href="#problem">The Problem</a></li>
+        <li><a href="#solution">Solution</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#cta" class="nav-cta">Try on Telegram</a></li>
+      </ul>
+      <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero">
+    <canvas id="hero-canvas"></canvas>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge reveal">
+          <span class="pulse"></span>
+          Built for Indian patients
+        </div>
+        <h1 class="hero-title reveal">
+          Your Recovery Companion,<br>
+          From <em>Hospital</em> to <em>Home</em>
+        </h1>
+        <p class="hero-subtitle reveal">
+          The 7 days after discharge are the most dangerous. Jeevancare.mca stays by your side — on Telegram, in your
+          language, with zero app downloads.
+        </p>
+        <div class="hero-typing reveal" id="heroTyping">
+          <span id="typingText"></span><span class="cursor"></span>
+        </div>
+        <div class="hero-actions reveal">
+          <a href="#cta" class="btn-primary">
+            Start Recovery Journey →
+          </a>
+          <a href="#how-it-works" class="btn-secondary">
+            See How It Works
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PROBLEM ========== -->
+  <section id="problem">
+    <div class="container">
+      <span class="section-label reveal">The Problem</span>
+      <h2 class="section-title reveal">The <span class="gradient-text">7-Day Danger Zone</span></h2>
+      <p class="section-desc reveal">
+        Every year, millions of Indian patients leave hospitals confused, overwhelmed, and without support. The result?
+        Preventable readmissions, medication errors, and suffering that nobody talks about.
+      </p>
+
+      <div class="problem-grid">
+        <div class="stats-grid">
+          <div class="stat-card reveal">
+            <div class="stat-number" data-target="30" data-suffix="%">0%</div>
+            <div class="stat-label">Readmission Rate</div>
+            <div class="stat-desc">Within 30 days of discharge across Indian hospitals</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number" data-target="60" data-suffix="%">0%</div>
+            <div class="stat-label">Medication Confusion</div>
+            <div class="stat-desc">Patients who misunderstand discharge instructions</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number" data-target="72" data-suffix="hrs">0</div>
+            <div class="stat-label">Critical Window</div>
+            <div class="stat-desc">When most post-discharge complications begin</div>
+          </div>
+          <div class="stat-card reveal">
+            <div class="stat-number" data-target="85" data-suffix="%">0%</div>
+            <div class="stat-label">No Follow-up</div>
+            <div class="stat-desc">Patients who receive zero post-discharge support</div>
+          </div>
+        </div>
+
+        <div class="timeline-visual reveal-right">
+          <h3 style="margin-bottom: 8px;">The Post-Discharge Gap</h3>
+          <p style="font-size: 0.9rem; color: var(--text-muted); margin-bottom: 24px;">
+            Every existing AI tool stops at the hospital door. We start where everyone else gives up.
+          </p>
+          <div class="timeline-labels">
+            <span>🏥 Discharge</span>
+            <span>⚠️ Day 7</span>
+          </div>
+          <div class="timeline-bar">
+            <div class="timeline-fill" id="timelineFill"></div>
+          </div>
+          <div class="danger-callout">
+            <h4>⚡ The Gap Nobody Addresses</h4>
+            <p>Ambient AI scribes, smart EHRs, digital health tools — they all stop the moment the patient walks out.
+              Jeevancare.mca is the only tool built for what happens next.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SOLUTION ========== -->
+  <section id="solution">
+    <div class="container">
+      <div class="solution-grid">
+        <div class="phone-mockup reveal-left">
+          <div class="phone-frame">
+            <div class="phone-screen">
+              <div class="chat-header">
+                <div class="chat-avatar">💚</div>
+                <div>
+                  <div class="chat-name">Jeevancare.mca</div>
+                  <div class="chat-status">● Online</div>
+                </div>
+              </div>
+              <div class="chat-messages" id="chatMessages">
+                <div class="msg bot">
+                  வணக்கம் Lakshmi! 🙏 உங்கள் discharge-க்குப் பிறகு இன்று எப்படி உணர்கிறீர்கள்?
+                </div>
+                <div class="msg user">
+                  Tablet-ஐ எப்போது சாப்பிட வேண்டும் என்று மறந்துவிட்டேன் 😅
+                </div>
+                <div class="msg bot">
+                  கவலை வேண்டாம்! 💊 உங்கள் மருந்து அட்டவணை:<br><br>
+                  🕐 காலை 8am — Metformin 500mg<br>
+                  🕐 மாலை 8pm — Amlodipine 5mg<br><br>
+                  நான் உங்களுக்கு ஒவ்வொரு முறையும் நினைவூட்டுவேன்! ⏰
+                </div>
+                <div class="msg user">
+                  நன்றி! என் மகளுக்கும் சொல்ல முடியுமா?
+                </div>
+                <div class="msg bot">
+                  நிச்சயமாக! 👨‍👩‍👧 உங்கள் மகளுக்கு தினசரி update அனுப்புகிறேன். அவரது எண்ணை பகிரவும்.
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="solution-text reveal-right">
+          <span class="section-label">The Solution</span>
+          <h2 class="section-title">A Companion That <span class="gradient-text">Speaks Your Language</span></h2>
+          <p>
+            Jeevancare.mca is an AI-powered Telegram bot that talks to patients in Tamil, Hindi, or English — checking
+            on them daily, reminding them about medications, and alerting family members when something seems off.
+          </p>
+          <p>
+            No app to download. No complex interface. Just a conversation on the platform they already use.
+          </p>
+          <ul class="solution-checklist">
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Daily wellness check-ins in the patient's mother tongue</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Smart medication reminders with dosage details</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Automatic family alerts when symptoms are flagged</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>Works on any phone with Telegram — even 2G networks</span>
+            </li>
+            <li>
+              <span class="check-icon">✓</span>
+              <span>No EHR integration needed — works independently</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== HOW IT WORKS ========== -->
+  <section id="how-it-works">
+    <div class="container">
+      <div style="text-align: center;">
+        <span class="section-label reveal">How It Works</span>
+        <h2 class="section-title reveal">Four Steps to <span class="gradient-text">Better Recovery</span></h2>
+        <p class="section-desc reveal" style="margin: 0 auto;">
+          From the discharge desk to home recovery — a seamless, human-centered flow.
+        </p>
+      </div>
+
+      <div class="steps-container">
+        <div class="step-card reveal">
+          <div class="step-number">1</div>
+          <div class="step-icon">🏥</div>
+          <h3>Discharge Setup</h3>
+          <p>Hospital staff scans the patient's QR code or shares the Telegram bot link at the discharge desk. Takes 30
+            seconds.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-number">2</div>
+          <div class="step-icon">🤖</div>
+          <h3>Bot Activation</h3>
+          <p>Patient starts the bot and selects their preferred language. Jeevancare.mca loads their discharge summary
+            and medication list.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-number">3</div>
+          <div class="step-icon">💬</div>
+          <h3>Daily Check-ins</h3>
+          <p>Every morning, the bot asks how they're feeling, reminds them about medications, and checks for warning
+            signs — all in their language.</p>
+        </div>
+        <div class="step-card reveal">
+          <div class="step-number">4</div>
+          <div class="step-icon">👨‍👩‍👧</div>
+          <h3>Family Alerts</h3>
+          <p>If the patient reports concerning symptoms, the bot instantly alerts family members and suggests next steps
+            — including when to call the doctor.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURES ========== -->
+  <section id="features">
+    <div class="container">
+      <div style="text-align: center;">
+        <span class="section-label reveal">Features</span>
+        <h2 class="section-title reveal">Everything a Patient <span class="gradient-text">Actually Needs</span></h2>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card reveal">
+          <div class="feature-icon">🗣️</div>
+          <h3>Multilingual AI</h3>
+          <p>Fluent conversations in Tamil, Hindi, and English. Not just translated — culturally adapted for how
+            patients actually communicate.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">📱</div>
+          <h3>Zero App Download</h3>
+          <p>Works entirely on Telegram — no new apps, no storage space, no learning curve. If they can send a WhatsApp
+            message, they can use this.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🧠</div>
+          <h3>AI-Powered Triage</h3>
+          <p>Uses OpenRouter AI to understand patient symptoms, flag emergencies, and provide contextual medical
+            guidance in real-time.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">💊</div>
+          <h3>Smart Medication Reminders</h3>
+          <p>Personalized reminders with exact dosages, timing, and food instructions — in the patient's language, sent
+            at the right times.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">👪</div>
+          <h3>Family Dashboard</h3>
+          <p>Family members receive daily summaries of the patient's recovery progress, medication adherence, and any
+            flagged concerns.</p>
+        </div>
+        <div class="feature-card reveal">
+          <div class="feature-icon">🚨</div>
+          <h3>Emergency Escalation</h3>
+          <p>Automatic escalation protocols when critical symptoms are detected — alerts family, suggests emergency
+            contacts, and logs the event.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== BUILT FOR INDIA ========== -->
+  <section id="india">
+    <div class="container">
+      <span class="section-label reveal">Our Differentiator</span>
+      <h2 class="section-title reveal">Built for <span class="gradient-text">India</span></h2>
+      <p class="section-desc reveal" style="margin: 0 auto; text-align: center;">
+        Every healthcare AI tool is built for American hospitals with electronic health records. We're the only team
+        building for Indian patients — where 70% of healthcare happens in regional languages, without EHRs.
+      </p>
+
+      <div class="india-stats">
+        <div class="india-stat reveal">
+          <div class="stat-number" data-target="70" data-suffix="%">0%</div>
+          <div class="stat-label">Rural Healthcare</div>
+          <div class="stat-desc">Of Indian patients need care in regional languages</div>
+        </div>
+        <div class="india-stat reveal">
+          <div class="stat-number" data-target="500" data-suffix="M+">0</div>
+          <div class="stat-label">Telegram Users</div>
+          <div class="stat-desc">In India — already on the platform we use</div>
+        </div>
+        <div class="india-stat reveal">
+          <div class="stat-number" data-target="0" data-suffix=" EHR">0</div>
+          <div class="stat-label">No EHR Required</div>
+          <div class="stat-desc">Works independently without hospital IT systems</div>
+        </div>
+      </div>
+
+      <div class="india-map-visual reveal-scale">
+        <div class="map-dot" style="top: 30%; left: 35%;"></div>
+        <div class="map-dot" style="top: 45%; left: 50%; animation-delay: 0.5s;"></div>
+        <div class="map-dot" style="top: 65%; left: 42%; animation-delay: 1s;"></div>
+        <div class="map-dot" style="top: 50%; left: 65%; animation-delay: 1.5s;"></div>
+        <div class="map-dot" style="top: 75%; left: 55%; animation-delay: 0.7s;"></div>
+        <div class="map-dot" style="top: 35%; left: 55%; animation-delay: 1.2s;"></div>
+        <span class="map-label">INDIA</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TRUST ========== -->
+  <section id="trust">
+    <div class="container">
+      <div style="text-align: center;">
+        <span class="section-label reveal">Trust</span>
+        <h2 class="section-title reveal">Real Stories, <span class="gradient-text">Real Recovery</span></h2>
+      </div>
+
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">
+            "After my father's heart surgery, we were terrified about managing his medications at home. Jeevancare.mca
+            reminded him every day in Tamil — he felt like someone actually cared."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">P</div>
+            <div>
+              <div class="author-name">Priya Venkatesh</div>
+              <div class="author-role">Daughter of a cardiac patient, Chennai</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">
+            "I'm a nurse at a district hospital. We discharge 40+ patients daily. This bot does the follow-up we always
+            wanted to do but never had the staff for."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div>
+              <div class="author-name">Selvi Murugan</div>
+              <div class="author-role">Staff Nurse, Madurai GH</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-quote">
+            "My mother doesn't speak English and can't read small text on medicine strips. The bot explained everything
+            in Hindi voice notes. This is what healthcare should be."
+          </p>
+          <div class="testimonial-author">
+            <div class="author-avatar">R</div>
+            <div>
+              <div class="author-name">Rajesh Kumar</div>
+              <div class="author-role">Son of a diabetes patient, Lucknow</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CTA ========== -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-content">
+        <span class="section-label reveal">Get Started</span>
+        <h2 class="section-title reveal">Start Your <span class="gradient-text">Recovery Journey</span></h2>
+        <p class="reveal">
+          Join thousands of patients who are recovering smarter, safer, and with someone by their side — even after the
+          hospital doors close.
+        </p>
+        <div class="cta-buttons reveal">
+          <a href="https://t.me/jeevancarebot" class="btn-primary" target="_blank">
+            Open on Telegram →
+          </a>
+          <a href="#problem" class="btn-secondary">
+            Learn More
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">
+            <span class="logo-icon">💚</span>
+            Jeevancare.mca
+          </a>
+          <p>AI-powered post-discharge recovery companion built for Indian patients. Because recovery shouldn't end at
+            the hospital door.</p>
+        </div>
+        <div class="footer-col">
+          <h4>Product</h4>
+          <ul>
+            <li><a href="#how-it-works">How It Works</a></li>
+            <li><a href="#features">Features</a></li>
+            <li><a href="#india">Why India</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Resources</h4>
+          <ul>
+            <li><a href="#">Documentation</a></li>
+            <li><a href="#">Research Papers</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Contact</h4>
+          <ul>
+            <li><a href="mailto:hello@Jeevancare.mca.in">hello@Jeevancare.mca.in</a></li>
+            <li><a href="#">Twitter / X</a></li>
+            <li><a href="#">LinkedIn</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Jeevancare.mca. All rights reserved.</span>
+        <div class="footer-socials">
+          <a href="#" aria-label="Twitter">𝕏</a>
+          <a href="#" aria-label="LinkedIn">in</a>
+          <a href="#" aria-label="GitHub">⌨</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Scripts (CDN) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
